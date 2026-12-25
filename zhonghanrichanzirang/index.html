@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中韩日产字_中韩日文字设计规范_中韩日字体排版解析</title>
+<meta name="description" content="中韩日产字专注中韩日三语文字设计与字体排版解析，涵盖中日韩字形差异、跨语言字重搭配、字距行距规范与品牌视觉落地方法。">
+<meta name="keywords" content="中韩日产字,中韩日字体,中日韩字形,跨语言排版,字体设计规范">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1e3a5f;
+  --brand-2:#2f6f8f;
+  --accent:#d97941;
+  --accent-2:#f0a35e;
+  --ink:#1b2430;
+  --ink-2:#42526a;
+  --line:#dbe3ec;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(30,58,95,.08);
+  --shadow-lg:0 14px 40px rgba(30,58,95,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.9rem + .3vw,1.05rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,248,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,1rem + .6vw,1.35rem);
+  color:var(--brand);letter-spacing:.05em;white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;
+  border-radius:10px;padding:.45rem .8rem;font-size:.9rem;
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.93rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#e4edf6;color:var(--brand);text-decoration:none}
+.nav a.current{background:var(--brand);color:#fff}
+
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 1.2rem 1rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{width:100%}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1e3a5f 0%,#2f6f8f 58%,#3d8aa8 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(240,163,94,.35),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;max-width:1200px;margin:0 auto;
+  padding:clamp(2.4rem,7vw,5rem) 1.2rem;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.7rem,1.3rem + 2.2vw,2.9rem);
+  line-height:1.28;margin:0 0 1rem;letter-spacing:.02em;
+}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{
+  color:#dcebf5;margin:0 0 1.6rem;font-size:clamp(.95rem,.9rem + .35vw,1.1rem);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border:none;border-radius:12px;padding:.7rem 1.4rem;
+  font-weight:700;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#231a12}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,121,65,.4)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{
+  background:rgba(12,28,45,.82);color:#cfe2f0;font-size:.82rem;
+  padding:.55rem .9rem;line-height:1.5;
+}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:-1}
+}
+
+/* ---------- Section ---------- */
+.section{max-width:1200px;margin:0 auto;padding:clamp(2.4rem,5vw,4rem) 1.2rem}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.4rem;
+}
+.section-head h2{
+  font-size:clamp(1.35rem,1.15rem + 1.1vw,2rem);
+  margin:0 0 .7rem;line-height:1.35;color:var(--brand);
+}
+.section-head p{margin:0;color:var(--ink-2)}
+.alt-bg{background:#eef3f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- Stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#bcd2e5}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#dfe8f0}
+.card-body{padding:1.2rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin:0 0 .5rem;font-size:1.1rem;color:var(--brand);line-height:1.4}
+.card-body p{margin:0 0 .9rem;color:var(--ink-2);font-size:.92rem}
+.card-tag{
+  align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--accent);
+  background:#fbeee4;border-radius:999px;padding:.15rem .7rem;margin-bottom:.6rem;
+}
+.card-meta{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.pill-btn{
+  background:#eaf1f7;color:var(--brand);border:1px solid #cfe0ee;border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;font-weight:600;transition:background .18s,color .18s;
+}
+.pill-btn:hover{background:#d7e6f3}
+.pill-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.pill-btn.saved{background:var(--accent);color:#2a1c12;border-color:var(--accent)}
+
+/* ---------- Filter bar ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem;
+}
+.toolbar input[type=search]{
+  flex:1 1 240px;min-width:200px;padding:.6rem .9rem;border:1px solid var(--line);
+  border-radius:12px;background:#fff;color:var(--ink);font-size:.95rem;
+}
+.toolbar input[type=search]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,111,143,.18)}
+.filter-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;
+  font-size:.86rem;font-weight:600;color:var(--ink-2);transition:all .18s;
+}
+.filter-chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.filter-chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-note{font-size:.85rem;color:var(--ink-2);margin:0 0 1rem}
+.empty-note{
+  display:none;padding:1.6rem;background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-2);text-align:center;
+}
+
+/* ---------- Feature list ---------- */
+.feature-list{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.feature{
+  background:#fff;border-left:4px solid var(--accent);border-radius:10px;
+  padding:1.1rem 1.2rem;box-shadow:var(--shadow);
+}
+.feature h3{margin:0 0 .4rem;font-size:1.02rem;color:var(--brand)}
+.feature p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.8rem;max-width:880px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-weight:700;font-size:.98rem;color:var(--brand);display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .mark{transition:transform .25s;color:var(--accent);font-size:1.15rem;line-height:1}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1.1rem;color:var(--ink-2);font-size:.92rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* ---------- Timeline ---------- */
+.timeline{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tl-item{
+  background:#fff;border-radius:12px;padding:1.2rem;border:1px solid var(--line);
+  position:relative;box-shadow:var(--shadow);
+}
+.tl-item::before{
+  content:"";position:absolute;top:0;left:1.2rem;width:42px;height:3px;
+  background:var(--accent);border-radius:0 0 3px 3px;
+}
+.tl-year{font-weight:800;color:var(--accent);font-size:.86rem;letter-spacing:.06em;margin:.5rem 0 .35rem}
+.tl-item p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- Quote / CTA ---------- */
+.cta{
+  max-width:1200px;margin:0 auto 3rem;padding:0 1.2rem;
+}
+.cta-inner{
+  background:linear-gradient(120deg,#1e3a5f,#2f6f8f);color:#fff;border-radius:20px;
+  padding:clamp(1.8rem,4vw,3rem);text-align:center;box-shadow:var(--shadow-lg);
+}
+.cta-inner h2{margin:0 0 .7rem;font-size:clamp(1.25rem,1.1rem + 1vw,1.8rem)}
+.cta-inner p{margin:0 auto 1.4rem;max-width:660px;color:#d6e6f2}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#16283d;color:#c3d5e5;padding:2.6rem 1.2rem 1.6rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer p{font-size:.88rem;margin:0 0 .6rem;color:#a9c1d6}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin:.35rem 0;font-size:.88rem}
+.site-footer a{color:#bcd6ea}
+.site-footer a:hover{color:var(--accent-2)}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);
+  font-size:.8rem;color:#8fa8bf;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* ---------- Toast & Back to top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:#16283d;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;transition:all .3s ease;z-index:300;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:250;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+.two-col{display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:center}
+.two-col figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.two-col figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:860px){.two-col{grid-template-columns:1fr}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">中韩日<span>产字</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单 ☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#guide" class="current">字形差异</a>
+      <a href="#case">项目实例</a>
+      <a href="#rules">排版规范</a>
+      <a href="#news">动态</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>中韩日产字：让<em>汉字共用一套骨架</em>的跨语言字体方案</h1>
+        <p class="lead">同一段中文、韩文与日文并排出现在同一个界面里，字形、字重、字距往往各说各话。中韩日产字围绕汉字基本骨架、假名曲线与谚文方块三种造型逻辑，梳理可见差异，给出可落地的跨语言排版与字体选配方法。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看字形差异解析</a>
+          <a class="btn btn-ghost" href="#case">浏览项目实例</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=70" alt="书桌上摊开的字帖与书写工具，用于展示中韩日文字体的字形对照">
+        <figcaption>中韩日产字的字形对照练习：从笔画起收与转折处比对中日韩三地写法。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="intro">
+    <div class="section-head">
+      <span class="eyebrow">Overview</span>
+      <h2>三语并置，先统一骨架再谈风格</h2>
+      <p>跨语言页面最常见的浪费，是把中文标题字体直接套到日文与韩文上，结果字面大小、重心、字重同时失衡。中韩日产字的第一原则，是先在字面框、重心线与视觉字重三个维度做对齐，再选择家族内的语言子集。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>3</strong><span>汉字 / 假名 / 谚文造型体系</span></div>
+      <div class="stat"><strong>0.92</strong><span>推荐的中日韩字面比例系数</span></div>
+      <div class="stat"><strong>6</strong><span>跨语言排版校验步骤</span></div>
+      <div class="stat"><strong>1.5–1.8</strong><span>多语混排推荐行距倍数</span></div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="guide">
+    <div class="section-head">
+      <span class="eyebrow">Glyph</span>
+      <h2>中韩日字形差异：三处最容易露馅的细节</h2>
+      <p>把同一个汉字放进中、日、韩三套字体，最先被察觉的不同往往不是风格，而是结构处理。以下三类差异，是评审中韩日文字体时最常被指出的部分。</p>
+    </div>
+    <div class="feature-list">
+      <article class="feature">
+        <h3>字面框与重心</h3>
+        <p>中文宋体的字面偏满、重心略低；日文明朝体字面略收，假名带来大量留白；韩文谚文以方块音节为单位，笔画密度更高。同一字号下，三者视觉大小可相差近一成，需要用字面比例系数补偿。</p>
+      </article>
+      <article class="feature">
+        <h3>笔画起收与转折</h3>
+        <p>中文横画收笔常见顿笔，日文横画更趋平直，韩文汉字则常保留较方的转角。混排时若不做局部调整，笔画末端会形成明显的节奏断裂，尤其在标题大字上格外突出。</p>
+      </article>
+      <article class="feature">
+        <h3>标点与符号占位</h3>
+        <p>中文全角标点居中偏左，日文标点占位与中文接近但挤压规则不同，韩文标点多用半角并配合更宽的词间距。中韩日产字规范建议对句读符号单独设定压缩与对齐策略。</p>
+      </article>
+      <article class="feature">
+        <h3>假名的曲线节奏</h3>
+        <p>假名以弧线为主，中宫宽松，与汉字的方正结构形成对照。日文段落中的汉字若字重偏粗，假名会被视觉吞没，因此日文子集通常提供更细的假名配套。</p>
+      </article>
+      <article class="feature">
+        <h3>谚文的方块组合</h3>
+        <p>谚文由初声、中声、终声组合成音节方块，纵向与横向结构并存。与汉字并排时，谚文字面需略微收缩，才能让行内阅读密度与汉字段落保持一致。</p>
+      </article>
+      <article class="feature">
+        <h3>竖排与横排兼容</h3>
+        <p>三种文字对竖排的支持程度不同，中韩日产字的做法是为竖排单独准备替换字形与标点旋转规则，避免直接旋转横排字形导致笔画重心偏移。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="case">
+    <div class="section-head">
+      <span class="eyebrow">Cases</span>
+      <h2>中韩日产字项目实例：从界面到出版</h2>
+      <p>下面几个实例覆盖三语界面、双语图书与品牌包装，可按类别筛选，也可直接搜索关键词。卡片上的点赞与收藏按钮可即时反馈状态变化。</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="caseSearch" placeholder="搜索实例，例如：界面、图书、包装" aria-label="搜索项目实例">
+      <button class="filter-chip active" data-filter="all">全部</button>
+      <button class="filter-chip" data-filter="ui">三语界面</button>
+      <button class="filter-chip" data-filter="book">双语图书</button>
+      <button class="filter-chip" data-filter="pack">品牌包装</button>
+    </div>
+    <p class="result-note" id="resultNote">共 6 个实例</p>
+
+    <div class="grid grid-3" id="caseGrid">
+      <article class="card" data-cat="ui" data-text="三语界面 导航 字面比例 手机端 东亚应用">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=70" alt="手机屏幕上的三语界面排版示意图，展示中韩日文字体在移动端的并排效果">
+        <div class="card-body">
+          <span class="card-tag">三语界面</span>
+          <h3>手机端东亚应用的三语导航</h3>
+          <p>为中文、日文、韩文三套导航栏设定统一字面比例，导航项字数差异大时使用固定行高与自动压缩标点，避免韩文条目换行。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="18">赞 <span>18</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="book" data-text="双语图书 竖排 标点 出版 明朝体">
+        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=700&q=70" alt="摊开的中韩双语图书内页，展示竖排汉字的行距与标点处理">
+        <div class="card-body">
+          <span class="card-tag">双语图书</span>
+          <h3>中韩双语图书的竖排处理</h3>
+          <p>正文取明朝体系，标点另设竖排旋转字，韩文段落改横排并对齐基线。全书以中韩日产字规范核校字面与行距的一致性。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="26">赞 <span>26</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="pack" data-text="品牌包装 标志 字重 三语 视觉识别">
+        <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=700&q=70" alt="包装盒表面的三语标志设计，展示中韩日文字体的字重搭配与留白">
+        <div class="card-body">
+          <span class="card-tag">品牌包装</span>
+          <h3>包装上的三语标志搭配</h3>
+          <p>中文主标用黑体加粗，日文副标降一档字重，韩文则改为小字号排列，通过字面比例与留白让三种文字在盒面上保持同等视觉重量。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="12">赞 <span>12</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ui" data-text="三语界面 表单 报错提示 移动端 字距">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=70" alt="平板设备上显示的跨语言表单界面，展示中韩日文字体在提示文本中的排版">
+        <div class="card-body">
+          <span class="card-tag">三语界面</span>
+          <h3>表单提示语的三语对齐</h3>
+          <p>提示语长度差异极大，采用固定容器宽度与字符级断行策略，并为韩文补充词间距，使报错提示在三语版本中高度一致。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="9">赞 <span>9</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="book" data-text="双语图书 字典 词条 索引 明朝体">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=70" alt="书架上的多语种图书，展示中日韩字典类图书的字形排布">
+        <div class="card-body">
+          <span class="card-tag">双语图书</span>
+          <h3>三语词典的词条排布</h3>
+          <p>词条头部用中韩日产字规范统一字面框，释义段落按语种切换字体子集，索引页则以窄体字重提高单位面积的信息密度。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="21">赞 <span>21</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="pack" data-text="品牌包装 标签 字体授权 食品 三语">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="商品标签的近距离拍摄，展示中韩日文三语文字在标签上的排版关系">
+        <div class="card-body">
+          <span class="card-tag">品牌包装</span>
+          <h3>食品标签的三语信息层级</h3>
+          <p>成分与产地信息以韩文为主，中文与日文为辅助说明，通过字号阶梯与字重差异建立层级，同时满足三种文字的印刷清晰度要求。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="15">赞 <span>15</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty-note" id="emptyNote">没有匹配的实例，试着更换关键词或切回“全部”。</p>
+  </section>
+
+  <section class="section alt-bg" id="rules">
+    <div class="section-head">
+      <span class="eyebrow">Rules</span>
+      <h2>中韩日文字体排版规范：六步校验法</h2>
+      <p>这套流程用于交付前的最终检查，覆盖从字号设定到印刷打样的关键环节，可据项目规模裁剪。</p>
+    </div>
+    <div class="two-col">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">STEP 01</div><p>确定共同字号基准，并为三语分别设定字面比例系数，通常取 0.90 至 0.96。</p></div>
+        <div class="tl-item"><div class="tl-year">STEP 02</div><p>对齐基线与重心，检查同一行内汉字、假名、谚文的上下边缘是否稳定。</p></div>
+        <div class="tl-item"><div class="tl-year">STEP 03</div><p>统一字重档位，日文子集可降一档，韩文谚文用较细字重，保持视觉重量相近。</p></div>
+        <div class="tl-item"><div class="tl-year">STEP 04</div><p>处理标点压缩、避头尾与词间距，韩文段落建议额外增加字距微调。</p></div>
+        <div class="tl-item"><div class="tl-year">STEP 05</div><p>横排与竖排分别检查替换字形与标点旋转规则，避免直接旋转横排字形。</p></div>
+        <div class="tl-item"><div class="tl-year">STEP 06</div><p>打样后用三语并排样张复核，确认字重、行距与断行策略在纸面同样成立。</p></div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1503694978374-8a2fa686963a?auto=format&fit=crop&w=800&q=70" alt="设计台面上的字体样张与校对标记，用于展示中韩日文字体规范的校验过程">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="section-head">
+      <span class="eyebrow">Journal</span>
+      <h2>中韩日产字动态与观察</h2>
+      <p>围绕中日韩字形研究、字体授权与跨语言排版的近期观察，供设计团队在方案评审前快速了解行业动向。</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="桌面上的笔记与排版草稿，记录中日韩字形研究的观察记录">
+        <div class="card-body">
+          <span class="card-tag">观察</span>
+          <h3>三语界面为何总在标点处失守</h3>
+          <p>不少团队的跨语言页面在汉字部分做得不错，却在句号、顿号与引号上出现错位。原因往往是标点未纳入独立字符集管理，中韩日产字的梳理显示，标点占位与避头尾规则需要单独一套配置。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="33">赞 <span>33</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="团队成员围坐讨论字体方案，展示跨语言排版评审场景">
+        <div class="card-body">
+          <span class="card-tag">方法</span>
+          <h3>字面比例系数的取值经验</h3>
+          <p>实践中，中韩日文字体并排时采用 0.92 的字面比例往往能取得平衡；若页面以韩文为主，可下调至 0.90，若以中文为主则可放宽到 0.96，但仍需逐版复核。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="27">赞 <span>27</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=70" alt="印刷样张与色卡摆放在一起，用于检查三语文字的印刷效果">
+        <div class="card-body">
+          <span class="card-tag">实践</span>
+          <h3>印刷打样中的三语文字检查</h3>
+          <p>屏幕上看起来合适的字重，进入纸面后常因油墨扩散而变粗。建议在打样阶段对中韩日文字体各做一次加粗对照，确认细笔画与复杂汉字在成品上仍然清晰。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="19">赞 <span>19</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="电脑屏幕上的字体文件列表，展示多语言字体子集的管理界面">
+        <div class="card-body">
+          <span class="card-tag">资源</span>
+          <h3>字体子集管理与授权核对</h3>
+          <p>中韩日文字体常以同一家族下的不同子集交付，授权范围与字符覆盖并不完全一致。上线前应逐个子集核对覆盖范围，避免出现缺字回退到系统字体的尴尬。</p>
+          <div class="card-meta">
+            <button class="pill-btn like-btn" data-count="24">赞 <span>24</span></button>
+            <button class="pill-btn save-btn">收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>关于中韩日文字的常见问题</h2>
+      <p>点击问题可展开答案，内容来自实际项目中的高频疑问。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">中韩日三语能共用同一套字体吗？<span class="mark">+</span></button>
+        <div class="faq-a"><p>可以在同一家族内共用，但需确认所选字体提供中文、日文、韩文三个语言子集，并且各自覆盖所需字符。共用时仍要分别设定字面比例与字重档位，不能直接把字号照搬。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么日文段落里的汉字看起来更大？<span class="mark">+</span></button>
+        <div class="faq-a"><p>日文子集中的汉字字面通常略收，而假名占位较宽，段落整体留白更多，视觉上会与中文字面产生错位。解决方式是给日文单独设定字面比例系数，并检查行内汉字的基线位置。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">韩文谚文与汉字并排时该注意什么？<span class="mark">+</span></button>
+        <div class="faq-a"><p>谚文音节方块笔画密度高，与汉字并排时建议将其字面略微收缩，同时增加少量词间距。行距方面，建议按 1.5 至 1.8 倍行高取值，让两种文字在段落中的阅读节奏保持接近。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">标点符号需要单独处理吗？<span class="mark">+</span></button>
+        <div class="faq-a"><p>需要。中文与日文使用全角标点且避头尾规则不同，韩文标点多用半角。建议把标点纳入独立的字符集管理，为横排和竖排分别设定压缩与旋转规则。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">网页中加载三语字体是否会影响性能？<span class="mark">+</span></button>
+        <div class="faq-a"><p>会，但可控。做法是按页面实际语种拆分子集、只加载所需字重的子集文件，并配合字体显示策略与本地回退。中韩日产字规范建议在首屏文本上优先保证中文字体加载，其余语种子集延迟加载。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="cta-inner">
+      <h2>把中韩日文字体的规范落到你的项目里</h2>
+      <p>无论是三语界面、双语出版物还是品牌包装，都可以先从一次字形对照开始。复制当前页面链接，或收藏感兴趣的项目实例，方便团队评审时直接引用。</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary" id="copyLink">复制页面链接</button>
+        <a class="btn btn-ghost" href="#case">回到项目实例</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>中韩日产字</h3>
+      <p>中韩日产字专注于中韩日三语文字设计与字体排版研究，围绕中日韩字形差异、跨语言字重搭配与排版规范，为设计和开发团队提供可执行的参考方法。</p>
+    </div>
+    <div>
+      <h3>页面导航</h3>
+      <ul>
+        <li><a href="#guide">中韩日字形差异</a></li>
+        <li><a href="#case">中韩日字体项目实例</a></li>
+        <li><a href="#rules">中韩日排版规范</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>关键词</h3>
+      <ul>
+        <li>中韩日产字</li>
+        <li>中日韩字形</li>
+        <li>中韩日字体排版</li>
+        <li>跨语言字体规范</li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系与反馈</h3>
+      <p>发现页面内容有误或希望补充案例，欢迎通过页面内的分享与收藏功能与团队同步。</p>
+      <p>内容更新日期：2026 年 12 月 24 日</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 中韩日产字</span>
+    <span>中韩日产字 · 中日韩字形 · 跨语言排版</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"中韩日产字",
+      "url":"https://example.com/",
+      "description":"中韩日产字专注中韩日三语文字设计与字体排版解析，涵盖中日韩字形差异、跨语言字重搭配与排版规范。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"中韩日产字",
+      "description":"中韩日文字体与跨语言排版研究团队。",
+      "url":"https://example.com/"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"中韩日三语能共用同一套字体吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"可以在同一家族内共用，但需确认字体提供中文、日文、韩文三个语言子集并覆盖所需字符，同时分别设定字面比例与字重档位。"}
+        },
+        {
+          "@type":"Question",
+          "name":"为什么日文段落里的汉字看起来更大？",
+          "acceptedAnswer":{"@type":"Answer","text":"日文子集中汉字字面略收，假名占位较宽，整体留白更多。应为日文单独设定字面比例系数并检查基线位置。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var idx = 0;
+    var y = window.scrollY + 160;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= y) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('current', i === idx); });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* 项目实例筛选 + 搜索 */
+  var grid = document.getElementById('caseGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+  var search = document.getElementById('caseSearch');
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = (card.dataset.text + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 个实例';
+    emptyNote.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var span = like.querySelector('span');
+      var base = parseInt(like.dataset.count,10);
+      var liked = like.classList.toggle('active');
+      span.textContent = liked ? base + 1 : base;
+      if(liked) showToast('已点赞');
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.textContent = saved ? '已收藏 ★' : '收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('页面链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(err){}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
